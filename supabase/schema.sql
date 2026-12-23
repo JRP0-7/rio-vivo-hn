@@ -26,3 +26,7 @@ alter table attempts enable row level security;
 
 insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
 values ('photos', 'photos', true, 4194304, array['image/jpeg']);
+
+grant usage on schema public to service_role;
+grant all on table reports, attempts to service_role;
+grant usage, select on all sequences in schema public to service_role;
