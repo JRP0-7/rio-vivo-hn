@@ -3,6 +3,11 @@
 Citizen reporting of river pollution in Honduras. Pilot: Río Pelo, El Progreso.
 GenHacks hackathon, Healthcare & Environmental track.
 
+- **Live app:** https://rio-vivo-hn.vercel.app
+- **Demo video:** https://youtu.be/rMPMKVeeNrw
+
+The live app includes sample data, labelled as such. The demo video uses photos from Wikimedia Commons (credits in the video description and on the Devpost page).
+
 - **Report:** photo + GPS (or tap on the map). Gemini classifies trash type and severity (1-5).
 - **Heat map:** Leaflet + OpenStreetMap, filter by river.
 - **Municipal dashboard:** priority zones, weekly chart, PDF export (browser "Save as PDF").
