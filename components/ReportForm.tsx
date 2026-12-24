@@ -90,7 +90,10 @@ export default function ReportForm() {
       {result && (
         <div className="card" role="status">
           <h2>Reporte guardado</h2>
-          <p>{TRASH_TYPES[result.trash_type]} · gravedad {result.severity}/5</p>
+          <p>
+            <strong>{TRASH_TYPES[result.trash_type]}</strong>{" "}
+            <span className={`badge s${result.severity}`}>gravedad {result.severity}/5</span>
+          </p>
           <p>{result.summary}</p>
           <Link href="/mapa">Ver en el mapa</Link>
         </div>

@@ -8,7 +8,8 @@ export const dynamic = "force-dynamic";
 export default async function Panel({ searchParams }: { searchParams: Promise<{ rio?: string }> }) {
   const { rio = "" } = await searchParams;
   const reports = (await listReports()).filter((r) => !rio || r.river === rio);
-  const zones = rankZones(reports).slice(0, 10);
+  const ranked = rankZones(reports);
+  const zones = ranked.slice(0, 10);
   const weeks = weekly(reports);
   const peak = Math.max(1, ...weeks.map((w) => w.count));
   const types = Object.entries(TRASH_TYPES)
@@ -33,9 +34,14 @@ export default async function Panel({ searchParams }: { searchParams: Promise<{ 
         <button className="secondary">Filtrar</button>
       </form>
       <PrintButton />
-      <p><strong>{reports.length}</strong> reportes · <strong>{critical}</strong> graves (4 o 5)</p>
+      <div className="stats">
+        <div><strong>{reports.length}</strong><span>reportes</span></div>
+        <div><strong>{critical}</strong><span>graves (gravedad 4 o 5)</span></div>
+        <div><strong>{ranked.length}</strong><span>zonas con reportes</span></div>
+      </div>
 
       <h2>Zonas prioritarias</h2>
+      <div className="table-wrap">
       <table>
         <thead><tr><th>#</th><th>Zona</th><th>Reportes</th><th>Gravedad media</th><th>Puntaje</th></tr></thead>
         <tbody>
@@ -47,12 +53,13 @@ export default async function Panel({ searchParams }: { searchParams: Promise<{ 
                 <a href={`https://www.openstreetmap.org/?mlat=${z.lat}&mlon=${z.lng}#map=17/${z.lat}/${z.lng}`}>{z.lat}, {z.lng}</a>
               </td>
               <td>{z.count}</td>
-              <td>{z.average.toFixed(1)}</td>
+              <td><span className={`chip s${Math.round(z.average)}`}>{z.average.toFixed(1)}</span></td>
               <td>{z.score}</td>
             </tr>
           ))}
         </tbody>
       </table>
+      </div>
       <p><small>Zona: celda de unos 110 m. Puntaje: suma de gravedades.</small></p>
 
       <h2>Reportes por semana</h2>
@@ -67,9 +74,11 @@ export default async function Panel({ searchParams }: { searchParams: Promise<{ 
       </ul>
 
       <h2>Tipos de contaminación</h2>
+      <div className="table-wrap">
       <table>
         <tbody>{types.map((t) => <tr key={t.label}><th scope="row">{t.label}</th><td>{t.count}</td></tr>)}</tbody>
       </table>
+      </div>
     </>
   );
 }
